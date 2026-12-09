@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Calibra Auto Center | Pneus, alinhamento, freios e suspensão</title>
+<meta name="description" content="Pneus, alinhamento, balanceamento, freios e suspensão para o carro do dia a dia. Diagnóstico com o carro no elevador e nenhuma peça trocada sem a sua autorização.">
+<meta name="theme-color" content="#121212">
+<link rel="canonical" href="https://agencia-nex.github.io/calibra-auto-center/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Calibra Auto Center · O carro na linha">
+<meta property="og:description" content="Leia o seu pneu, entenda o desgaste e agende o diagnóstico com o carro no elevador.">
+<meta property="og:url" content="https://agencia-nex.github.io/calibra-auto-center/">
+<meta property="og:image" content="https://agencia-nex.github.io/calibra-auto-center/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23121212'/%3E%3Ccircle cx='32' cy='29' r='15' fill='none' stroke='%23FFD000' stroke-width='9'/%3E%3Ccircle cx='32' cy='29' r='4' fill='%23FFD000'/%3E%3Crect x='14' y='50' width='36' height='5' rx='2.5' fill='%23FF6A13'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/carro-na-pista.webp" fetchpriority="high">
+<style>
+:root{--sinal:#FFD000;--asfalto:#121212;--branco:#fff;--concreto:#E6E4DE;--cone:#FF6A13;--verde:#3DDC84;--grafite:#1F1F1F;--pad:clamp(20px,6vw,96px);--max:1280px;--r:clamp(26px,3.3vw,48px);--sai:cubic-bezier(.2,.8,.2,1);--mola:cubic-bezier(.25,1.4,.45,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 Inter,system-ui,sans-serif;color:var(--asfalto);background:var(--concreto);overflow-x:clip}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+ul,ol{list-style:none;padding:0}
+button,input{font:inherit;color:inherit}
+h1,h2,h3,.larga{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;line-height:.93;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,92px)}
+h3{font-size:clamp(28px,3.2vw,48px)}
+p{text-wrap:pretty}
+[id]{scroll-margin-top:20px}
+:focus-visible{outline:4px solid var(--cone);outline-offset:3px;border-radius:12px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pular{position:fixed;left:16px;top:-90px;z-index:99;background:var(--sinal);padding:14px 22px;border-radius:99px;font-weight:700;text-decoration:none}
+.pular:focus{top:16px}
+.wrap{width:min(100% - 2*var(--pad),var(--max));margin-inline:auto}
+.sec{padding-block:clamp(48px,6.4vw,100px);position:relative}
+.lead{font-size:clamp(18px,1.5vw,22px);max-width:34ch;margin-top:22px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:12px 30px 12px 22px;border-radius:99px;background:var(--sinal);color:var(--asfalto);font:800 19px/1.1 Archivo,Inter,sans-serif;font-stretch:112%;text-decoration:none;border:0;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .25s var(--mola),box-shadow .25s}
+.btn:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.btn svg{width:26px;height:26px;flex:none}
+.btn.escuro{background:var(--asfalto);color:var(--branco)}
+.btn.escuro svg{color:var(--sinal)}
+.btn-fantasma{display:inline-flex;align-items:center;min-height:62px;padding:0 26px;border-radius:99px;color:inherit;text-decoration:none;font-weight:700;border:2px solid currentColor;transition:transform .25s var(--mola)}
+.btn-fantasma:hover{transform:translateY(-3px)}
+.placa{display:inline-block;background:var(--sinal);color:var(--asfalto);border-radius:14px;padding:8px 16px;font:800 16px/1.2 Archivo,Inter,sans-serif;font-stretch:110%;transform:rotate(-4deg);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+
+/* topo */
+.topo{position:fixed;z-index:50;inset:0 0 auto;padding:26px clamp(24px,3vw,44px) 0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;transition:transform .4s var(--sai)}
+.topo>*{pointer-events:auto}
+.topo.some:not(:focus-within){transform:translateY(-130%)}
+.logo{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 10px;background:var(--branco);border-radius:99px;text-decoration:none;font:900 25px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.logo svg{width:36px;height:36px}
+.nav{display:flex;align-items:center;gap:2px;background:var(--branco);border-radius:99px;padding:5px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.nav a{min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px;transition:background .2s}
+.nav a:hover{background:var(--concreto)}
+.nav .ag{background:var(--asfalto);color:var(--branco);gap:8px;padding:0 20px}
+.nav .ag:hover{background:var(--cone);color:var(--asfalto)}
+.nav .ag svg{width:20px;height:20px;color:var(--sinal)}
+.abre{display:none}
+
+/* hero */
+.hero{padding:12px}
+.quadro{position:relative;height:calc(100svh - 24px);min-height:620px;max-height:980px;border-radius:var(--r);overflow:hidden;background:var(--asfalto);color:var(--branco);isolation:isolate}
+.quadro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%;z-index:-2;transform:scale(1.02)}
+.quadro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,18,18,.92) 0%,rgba(18,18,18,.72) 34%,rgba(18,18,18,0) 62%),linear-gradient(0deg,rgba(18,18,18,.7),rgba(18,18,18,0) 40%)}
+.hero-txt{position:absolute;left:clamp(24px,5vw,80px);bottom:clamp(28px,6vh,72px);right:clamp(24px,5vw,80px);max-width:820px}
+.hero-txt .placa{margin-bottom:26px}
+.hero h1{font-size:clamp(50px,8vw,132px);line-height:.9}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block}
+.risco{position:relative;display:inline-block}
+.risco::after{content:"";position:absolute;left:.04em;right:.08em;bottom:-.02em;height:.13em;border-radius:99px;background:var(--sinal);transform-origin:0 50%}
+.hero-txt>p{font-size:clamp(17px,1.4vw,21px);max-width:40ch;margin:26px 0 30px;color:#F1F0EC}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#concept{position:absolute;z-index:4;right:22px;top:auto;bottom:22px;display:flex;align-items:center;background:rgba(18,18,18,.82);color:var(--branco);font-size:13px;border-radius:99px;padding-left:16px}
+#concept button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:20px;cursor:pointer;border-radius:99px}
+#concept[hidden]{display:none}
+.js .hero h1 .ln>span{transform:translateY(105%);animation:sobe .9s var(--sai) forwards}
+.js .hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.js .risco::after{transform:scaleX(0);animation:risca .7s var(--sai) .75s forwards}
+.js .hero-txt .placa,.js .hero-txt>p,.js .hero .acoes{opacity:0;animation:aparece .7s var(--sai) forwards}
+.js .hero-txt .placa{animation-delay:.05s}.js .hero-txt>p{animation-delay:.35s}.js .hero .acoes{animation-delay:.5s}
+.js .quadro>img{animation:zoom 1.6s var(--sai) both}
+@keyframes sobe{to{transform:none}}
+@keyframes risca{to{transform:scaleX(1)}}
+@keyframes aparece{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1.12)}}
+
+/* zebra */
+.zebra{height:34px;border-radius:99px;overflow:hidden;transform:rotate(-1.6deg);margin:-8px auto 0;position:relative;z-index:2;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.zebra>i{display:block;height:100%;width:300%;background:repeating-linear-gradient(90deg,var(--sinal) 0 56px,var(--asfalto) 56px 112px);transform:translateX(var(--x,0))}
+.zebra.cone>i{background:repeating-linear-gradient(90deg,var(--branco) 0 56px,var(--cone) 56px 112px)}
+
+/* revelar */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--sai),transform .8s var(--sai)}
+.js .rv.in{opacity:1;transform:none}
+
+/* sintomas */
+.sint-cab{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.sint-cab .lead{justify-self:end;margin:0}
+.avisos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,24px);margin-top:clamp(44px,6vw,80px)}
+.aviso{background:var(--branco);border-radius:30px;padding:26px 24px 28px;box-shadow:0 18px 40px rgba(18,18,18,.12);transform:rotate(calc(var(--rot)*(1 - var(--p,1)*.8))) translateY(calc(var(--dy)*(1 - var(--p,1))));transition:transform .2s linear}
+.aviso:nth-child(1){--rot:-5deg;--dy:40px}.aviso:nth-child(2){--rot:4deg;--dy:90px;background:var(--sinal)}.aviso:nth-child(3){--rot:-3deg;--dy:60px;background:var(--asfalto);color:var(--branco)}.aviso:nth-child(4){--rot:6deg;--dy:110px;background:var(--cone)}
+.aviso svg{width:64px;height:64px;margin-bottom:34px}
+.aviso b{display:block;font:900 clamp(34px,3.3vw,52px)/.95 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;margin-bottom:12px}
+.aviso p{font-size:17px;line-height:1.4}
+.medo{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin:clamp(48px,6vw,80px) auto 0;max-width:980px;background:var(--asfalto);color:var(--branco);border-radius:40px;padding:clamp(26px,3vw,40px) clamp(26px,4vw,52px);transform:rotate(-1deg)}
+.medo svg{width:92px;height:92px;flex:none}
+.medo p{font-size:clamp(18px,1.6vw,23px);line-height:1.4}
+.medo strong{color:var(--sinal);font-weight:700;display:block;margin-top:6px}
+
+/* leia o pneu */
+.palco{background:var(--asfalto);color:var(--branco);border-radius:var(--r);padding:clamp(28px,5vw,72px) clamp(24px,5vw,72px) clamp(100px,10vw,150px);position:relative;overflow:hidden}
+.palco-cab{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;position:relative}
+.palco-cab p{font-size:clamp(17px,1.4vw,20px);color:#D9D7D0;max-width:40ch}
+.palco-cab p b{color:var(--sinal)}
+.palco h2 .risco::after{bottom:-.04em}
+.palco-grade{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(20px,4vw,64px);align-items:center;margin-top:clamp(20px,3vw,40px);position:relative}
+.cena{position:relative;aspect-ratio:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.cena:active{cursor:grabbing}
+.cena canvas{position:relative;z-index:1;width:100%;height:100%}
+.cena .chao{position:absolute;left:14%;right:10%;bottom:4%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,0));z-index:0}
+.cena .brilho{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,208,0,.16),rgba(255,208,0,0));z-index:0}
+.lado{position:absolute;z-index:2;font-size:13px;font-weight:700;background:var(--branco);color:var(--asfalto);border-radius:99px;padding:5px 12px;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+.lado.on{opacity:1}
+.lado.dentro{background:var(--cone)}
+.dica{position:absolute;z-index:2;left:0;bottom:0;font-size:14px;color:#BDBAB1;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dica svg{width:22px;height:22px}
+.fallback{position:absolute;inset:6%;z-index:1}.fallback[hidden]{display:none}
+.modos{display:inline-flex;background:#2A2A2A;border-radius:99px;padding:5px;gap:4px;margin-bottom:30px}
+.modos button{min-height:48px;padding:0 22px;border:0;border-radius:99px;background:none;font-weight:700;font-size:16px;cursor:pointer;color:#E6E4DE;transition:background .25s,color .25s}
+.modos button[aria-pressed=true]{background:var(--sinal);color:var(--asfalto)}
+.leitura{display:flex;align-items:baseline;gap:12px}
+.leitura output{font:900 clamp(84px,9vw,148px)/.85 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.04em;color:var(--sinal);font-variant-numeric:tabular-nums}
+.leitura span{font:900 32px/1 Archivo,sans-serif;font-stretch:125%}
+.etiqueta{display:inline-flex;align-items:center;gap:10px;margin:20px 0 28px;border-radius:99px;padding:10px 20px 10px 14px;font:900 20px/1.1 Archivo,sans-serif;font-stretch:118%;color:var(--asfalto);background:var(--verde);transform:rotate(-3deg);transition:background .35s,transform .35s var(--mola)}
+.etiqueta::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--asfalto)}
+.etiqueta[data-st=olho]{background:var(--sinal);transform:rotate(2deg)}
+.etiqueta[data-st=trocar]{background:var(--cone);transform:rotate(-5deg) scale(1.06)}
+.faixa{position:relative;padding-bottom:34px}
+.faixa label{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:6px}
+.faixa label span{color:#BDBAB1;font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;cursor:pointer;--f:0%}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:99px;background:linear-gradient(90deg,var(--sinal) var(--f),#3A3A3A var(--f))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-11px;border-radius:50%;background:var(--branco);border:6px solid var(--sinal);box-shadow:0 4px 12px rgba(0,0,0,.5);transition:transform .2s var(--mola)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-track{height:16px;border-radius:99px;background:#3A3A3A}
+input[type=range]::-moz-range-progress{height:16px;border-radius:99px;background:var(--sinal)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--branco);border:6px solid var(--sinal)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:4px solid var(--cone);outline-offset:3px}
+input[type=range]:focus-visible::-moz-range-thumb{outline:4px solid var(--cone);outline-offset:3px}
+.regua{position:absolute;left:19px;right:19px;bottom:0;height:26px;font-size:13px;color:#BDBAB1}
+.regua span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.regua span::before{content:"";display:block;width:2px;height:8px;margin:0 auto 2px;background:#6A6A6A;border-radius:2px}
+.regua .twi{color:var(--cone);font-weight:700}
+.regua .twi::before{background:var(--cone);height:10px;width:3px}
+.explica{font-size:18px;line-height:1.45;color:#ECEAE4;min-height:3.2em;margin-top:18px;max-width:38ch}
+.irreg legend{font-weight:700;font-size:16px;margin-bottom:14px;padding:0}
+.irreg{border:0;padding:0}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:99px;font-weight:600;font-size:16px;border:2px solid #4A4A4A;transition:background .2s,border-color .2s,color .2s,transform .25s var(--mola)}
+.chip input:checked+span{background:var(--sinal);border-color:var(--sinal);color:var(--asfalto);transform:rotate(-2deg)}
+.chip input:focus-visible+span{outline:4px solid var(--cone);outline-offset:3px}
+.chip:hover span{border-color:var(--sinal)}
+.causa{margin-top:28px;background:#232323;border-radius:28px;padding:24px 26px}
+.causa b{display:block;font:900 24px/1.05 Archivo,sans-serif;font-stretch:118%;color:var(--sinal);margin-bottom:10px}
+.causa p{font-size:18px;line-height:1.45}
+.nota{font-size:15px;color:#BDBAB1;margin-top:16px}
+.pedido{position:relative;z-index:3;width:min(100% - 2*clamp(0px,4vw,64px),1120px);margin:calc(-1*clamp(64px,8vw,110px)) auto 0;background:var(--branco);border-radius:40px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);box-shadow:0 30px 60px rgba(18,18,18,.22)}
+.pedido .placa{position:absolute;top:-18px;left:clamp(24px,4vw,56px);background:var(--cone)}
+.pedido h3{font-size:clamp(30px,3vw,46px);margin:8px 0 22px}
+.pedido .chip span{border-color:#CFCCC4}
+.pedido .chip:hover span{border-color:var(--asfalto)}
+.pedido .chip input:checked+span{background:var(--asfalto);border-color:var(--asfalto);color:var(--branco)}
+.pedido .chip input:checked+span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sinal)}
+.pedido fieldset{border:0;padding:0}
+.pedido legend{font-weight:700;margin-bottom:12px;padding:0;font-size:16px}
+.campo{display:block;margin-top:24px;font-weight:700;font-size:16px}
+.campo input{display:block;width:100%;margin-top:8px;min-height:56px;border:2px solid #CFCCC4;border-radius:18px;padding:0 20px;font-size:18px;background:var(--branco)}
+.campo input:focus{border-color:var(--asfalto);outline:none}
+.campo input:focus-visible{outline:4px solid var(--cone);outline-offset:2px}
+.recibo{background:var(--concreto);border-radius:28px;padding:26px 26px 28px;position:relative;overflow:hidden}
+.recibo::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(-45deg,var(--sinal) 0 12px,var(--asfalto) 12px 24px)}
+.recibo h4{font:900 20px/1.1 Archivo,sans-serif;font-stretch:118%;margin:10px 0 14px}
+.recibo p{font-size:16px;line-height:1.5;background:var(--branco);border-radius:20px 20px 20px 6px;padding:16px 18px;min-height:150px}
+.envia{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.envia small{font-size:14px;color:#4A4A4A}
+
+/* serviços */
+.serv-cab{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.serv-cab .lead{margin:0;justify-self:end}
+.pilha li{position:sticky;top:calc(96px + var(--i)*22px);margin-bottom:36px}
+.pilha li:last-child{margin-bottom:0}
+.card{min-height:min(470px,calc(100svh - 170px));border-radius:var(--r);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);padding:clamp(24px,3vw,44px);transform:scale(var(--s,1));transform-origin:50% 0;box-shadow:0 -10px 40px rgba(18,18,18,.12)}
+.card .txt{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(4px,1vw,16px)}
+.card .placa{margin-bottom:auto}
+.card h3{font-size:clamp(34px,3.9vw,60px);margin:40px 0 18px}
+.card p{font-size:clamp(17px,1.35vw,20px);max-width:36ch;line-height:1.45}
+.card .ir{margin-top:26px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 16px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--asfalto);color:var(--branco);transition:transform .25s var(--mola)}
+.card .ir:hover{transform:translateX(6px)}
+.card .ir svg{width:22px;height:22px;color:var(--sinal)}
+.midia{border-radius:calc(var(--r) - 10px);overflow:hidden;position:relative;min-height:260px}
+.midia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.midia svg{position:absolute;inset:0;width:100%;height:100%}
+.c-sinal{background:var(--sinal)}
+.c-asfalto{background:var(--asfalto);color:var(--branco)}
+.c-asfalto .ir{background:var(--sinal);color:var(--asfalto)}.c-asfalto .ir svg{color:var(--asfalto)}
+.c-cone{background:var(--cone)}
+.c-branco{background:var(--branco)}
+.c-concreto{background:#D3D0C8}
+.c-cone .placa{background:var(--asfalto);color:var(--branco)}
+
+/* como funciona */
+.amarelo{background:var(--sinal);border-radius:var(--r);padding:clamp(32px,5vw,80px) clamp(24px,5vw,72px)}
+.amarelo h2{max-width:13ch}
+.rota{position:relative;margin-top:clamp(40px,5vw,72px)}
+.pista{position:relative;height:96px;border-radius:99px;background:var(--asfalto);overflow:hidden}
+.pista::before{content:"";position:absolute;left:40px;right:40px;top:50%;height:5px;margin-top:-2.5px;background:repeating-linear-gradient(90deg,var(--branco) 0 38px,transparent 38px 76px);border-radius:4px}
+.carro{position:absolute;z-index:2;top:50%;left:16px;width:136px;height:72px;margin-top:-36px;transform:translateX(calc(var(--p,0)*var(--curso,0px)));transition:transform .15s linear}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px);margin-top:28px}
+.passo{background:var(--branco);border-radius:30px;padding:26px 24px 28px;position:relative;transition:transform .4s var(--mola),background .3s}
+.passo .n{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--asfalto);color:var(--sinal);font:900 20px/1 Archivo,sans-serif;font-stretch:120%;margin-bottom:22px}
+.passo h3{font-size:clamp(24px,2vw,30px);margin-bottom:12px}
+.passo p{font-size:17px;line-height:1.45}
+.passo.on{transform:translateY(-10px) rotate(-1.5deg)}
+.passo.on .n{background:var(--cone);color:var(--asfalto)}
+
+/* compromisso */
+.preto{background:var(--asfalto);color:var(--branco);border-radius:var(--r);padding:clamp(32px,5vw,80px) clamp(24px,5vw,72px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center}
+.preto h2{color:var(--branco)}
+.preto h2 em{font-style:normal;color:var(--sinal)}
+.compromissos{margin-top:clamp(32px,4vw,52px);display:grid;gap:14px}
+.compromissos li{display:flex;gap:18px;align-items:flex-start;background:var(--grafite);border-radius:26px;padding:20px 24px;font-size:18px;line-height:1.45}
+.compromissos li:nth-child(even){margin-left:clamp(0px,3vw,40px)}
+.compromissos svg{width:34px;height:34px;flex:none;margin-top:-2px}
+.arco{position:relative;align-self:stretch;min-height:520px}
+.arco .foto{position:absolute;inset:0;border-radius:999px 999px 40px 40px;overflow:hidden}
+.arco img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.arco .placa{position:absolute;left:-18px;bottom:44px;transform:rotate(-6deg);max-width:240px;line-height:1.25}
+
+/* dúvidas */
+.branco{background:var(--branco);border-radius:var(--r);padding:clamp(32px,5vw,80px) clamp(24px,5vw,72px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.branco h2{position:sticky;top:110px}
+.duvidas{display:grid;gap:12px}
+.duvidas details{background:var(--concreto);border-radius:26px;transition:background .25s}
+.duvidas details[open]{background:var(--sinal)}
+.duvidas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding:16px 18px 16px 28px;font:800 clamp(19px,1.5vw,22px)/1.2 Archivo,sans-serif;font-stretch:110%;border-radius:26px}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--asfalto);position:relative;transition:transform .35s var(--mola)}
+.duvidas summary i::before,.duvidas summary i::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:3px;margin:-1.5px 0 0 -8px;background:var(--sinal);border-radius:2px}
+.duvidas summary i::after{transform:rotate(90deg)}
+.duvidas details[open] summary i{transform:rotate(45deg)}
+.duvidas details p{padding:0 28px 26px;font-size:18px;max-width:52ch}
+
+/* final */
+.final{background:var(--sinal);border-radius:var(--r);overflow:hidden;position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,64px);padding:clamp(36px,6vw,96px) clamp(24px,5vw,72px) clamp(90px,9vw,130px)}
+.final h2{font-size:clamp(46px,7.4vw,124px)}
+.final p{font-size:clamp(18px,1.5vw,22px);max-width:34ch;margin:28px 0 34px}
+.final .arco{min-height:400px}
+.final .arco .foto{border-radius:999px 999px 36px 36px}
+.final .zebra{position:absolute;left:-2%;right:-2%;bottom:28px;margin:0;transform:rotate(-1.4deg)}
+.rodape{margin:24px auto 24px;background:var(--asfalto);color:#D9D7D0;border-radius:var(--r);padding:36px clamp(24px,4vw,56px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;font-size:15px}
+.rodape .logo{box-shadow:none;color:var(--asfalto)}
+.rodape p{max-width:52ch}
+
+/* whatsapp fixo */
+.wa-fixo{display:none}
+
+@media (max-width:1060px){
+ .nav a:not(.ag){padding:0 12px;font-size:15px}
+ .avisos{grid-template-columns:repeat(2,1fr)}
+ .palco-grade{grid-template-columns:1fr}
+ .cena{max-width:620px;width:100%;margin:0 auto}
+ .pedido{grid-template-columns:1fr}
+ .passos{grid-template-columns:repeat(2,1fr)}
+ .preto{grid-template-columns:1fr}
+ .arco{min-height:420px;max-width:560px}
+}
+@media (max-width:860px){
+ .topo{padding:20px 22px 0}
+ .abre{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 22px;border:0;border-radius:99px;background:var(--asfalto);color:var(--branco);font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+ .abre i{width:18px;height:12px;border-top:3px solid var(--sinal);border-bottom:3px solid var(--sinal)}
+ .nav{position:absolute;top:84px;left:22px;right:22px;flex-direction:column;align-items:stretch;border-radius:30px;padding:12px;transition:transform .35s var(--mola),opacity .25s;transform-origin:100% 0}
+ .nav a{min-height:54px;font-size:19px;padding:0 20px}
+ .nav .ag{justify-content:center;margin-top:6px}
+ .js .nav[inert]{transform:scale(.85);opacity:0;visibility:hidden;pointer-events:none}
+ .sint-cab,.palco-cab,.serv-cab{grid-template-columns:1fr;gap:18px}
+ .sint-cab .lead,.serv-cab .lead{justify-self:start}
+ .card{grid-template-columns:1fr;min-height:0}
+ .card h3{margin:26px 0 12px}
+ .midia{min-height:240px}
+ .branco{grid-template-columns:1fr}
+ .branco h2{position:static}
+ .final{grid-template-columns:1fr}
+ .final .arco{min-height:340px;max-width:420px}
+}
+@media (max-width:600px){
+ body{font-size:17px}
+ .hero{padding:10px}
+ .quadro{height:calc(100svh - 20px);min-height:600px}
+ .quadro>img{height:62%;object-position:68% 75%}
+ .quadro::before{background:linear-gradient(0deg,#121212 0%,#121212 40%,rgba(18,18,18,0) 62%),linear-gradient(180deg,rgba(18,18,18,.55),rgba(18,18,18,0) 22%)}
+ .hero-txt{left:22px;right:22px;bottom:22px}
+ .hero-txt .placa{margin-bottom:18px;font-size:14px}
+ .hero h1{font-size:13vw}
+ .hero-txt>p{margin:18px 0 22px;font-size:16px}
+ .acoes .btn{width:100%}
+ .btn{font-size:17px;padding:12px 20px 12px 16px;gap:10px}
+ .recibo p{min-height:96px;font-size:15px}
+ .acoes .btn-fantasma{display:none}
+ #concept{position:static;margin-top:12px;background:none;justify-content:center;padding:0;color:#CFCCC4}
+ .logo{font-size:21px;min-height:50px}
+ .logo svg{width:32px;height:32px}
+ .abre{min-height:50px}
+ .avisos{gap:12px}
+ .aviso{padding:20px 16px 22px;border-radius:24px}
+ .aviso svg{width:48px;height:48px;margin-bottom:22px}
+ .aviso b{font-size:27px}
+ .aviso p{font-size:15px}
+ .medo{flex-direction:column;align-items:flex-start;border-radius:30px;transform:none}
+ .medo svg{width:56px;height:56px}
+ .palco{border-radius:28px;padding:28px 18px 96px}
+ .palco h2{font-size:40px}
+ .modos{display:flex}
+ .modos button{flex:1;padding:0 10px;font-size:15px}
+ .leitura output{font-size:72px}
+ .cena{max-width:330px}
+ .etiqueta{margin:14px 0 18px;font-size:18px}
+ .modos{margin-bottom:20px}
+ .cena .dica{font-size:13px}
+ .pedido{border-radius:28px;padding:34px 20px 24px;width:calc(100% - 16px)}
+ .pedido h3{font-size:28px}
+ .opcoes{gap:8px}
+ .opcoes .chip span{padding:0 14px;font-size:15px;min-height:46px}
+ .recibo{padding:24px 18px}
+ .pilha li{top:calc(80px + var(--i)*12px);margin-bottom:28px}
+ .card{border-radius:28px;padding:20px}
+ .card .placa{font-size:14px}
+ .card h3{font-size:30px}
+ .midia{min-height:160px;border-radius:20px}
+ .card p{font-size:16px}
+ .card .ir{margin-top:18px}
+ .amarelo,.preto,.branco,.final{border-radius:28px;padding:36px 20px}
+ .final{padding-bottom:96px}
+ .rota{display:grid;grid-template-columns:64px 1fr;gap:14px}
+ .pista{height:auto;width:64px;border-radius:40px}
+ .pista::before{left:50%;right:auto;top:30px;bottom:30px;width:5px;height:auto;margin:0 0 0 -2.5px;background:repeating-linear-gradient(180deg,var(--branco) 0 30px,transparent 30px 60px)}
+ .carro{left:50%;top:14px;width:92px;height:48px;margin:0;transform:translate(-50%,0) translateY(calc(var(--p,0)*var(--curso,0px))) translateY(20px) rotate(90deg)}
+ .passos{grid-template-columns:1fr;margin-top:0;gap:14px}
+ .passo{border-radius:24px;padding:18px 18px 20px}
+ .passo p{font-size:15.5px}
+ .passo h3{font-size:22px;margin-bottom:6px}
+ .passo .n{margin-bottom:10px;width:38px;height:38px;font-size:17px}
+ .passo.on{transform:translateX(-6px) rotate(-1deg)}
+ .compromissos li{font-size:16px;padding:18px;border-radius:22px}
+ .compromissos li:nth-child(even){margin-left:0}
+ .arco{min-height:380px}
+ .arco .placa{left:10px;font-size:14px}
+ .duvidas summary{padding:14px 14px 14px 20px;font-size:18px}
+ .duvidas details p{padding:0 20px 22px;font-size:16px}
+ .final h2{font-size:12.4vw}
+ .final .btn{width:100%}
+ .rodape{margin:16px 10px 16px;border-radius:28px;padding:28px 22px}
+ .wa-fixo{display:grid;place-items:center;position:fixed;z-index:40;right:14px;bottom:14px;width:56px;height:56px;border-radius:50%;background:var(--asfalto);color:var(--sinal);border:3px solid var(--sinal);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s var(--mola),opacity .25s}
+ .wa-fixo svg{width:28px;height:28px}
+ .wa-fixo.fora{transform:translateY(140%);opacity:0;pointer-events:none}
+}
+@media (max-width:370px){
+ .aviso b{font-size:24px}
+ .opcoes .chip span{padding:0 14px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .hero h1 .ln>span,.js .risco::after{transform:none}
+ .js .hero-txt .placa,.js .hero-txt>p,.js .hero .acoes,.js .rv{opacity:1;transform:none}
+ .js .hero-txt .placa{transform:rotate(-4deg)}
+ .aviso{transform:rotate(calc(var(--rot)*.25))}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+ <symbol id="ok" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#FFD000"/><path d="M10 17.5l4.6 4.6L24.5 12" fill="none" stroke="#121212" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="marca" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#121212"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#FFD000" stroke-width="6"/><circle cx="20" cy="20" r="3" fill="#FFD000"/><path d="M5 31.5h30" stroke="#FF6A13" stroke-width="3.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="topo" id="topo">
+ <a class="logo" href="#inicio" aria-label="Calibra Auto Center, início"><svg aria-hidden="true"><use href="#marca"/></svg><span>Calibra</span></a>
+ <button class="abre" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
+ <nav class="nav" id="nav" aria-label="Principal">
+  <a href="#sintomas">Sintomas</a>
+  <a href="#leia-o-pneu">Leia o pneu</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#como-funciona">Como funciona</a>
+  <a href="#duvidas">Dúvidas</a>
+  <a class="ag" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex!%20Vi%20o%20site%20conceito%20Calibra%20Auto%20Center%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="menu"><svg aria-hidden="true"><use href="#wa"/></svg>Agendar<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+ </nav>
+</header>
+
+<main id="conteudo">
+<section class="hero" id="inicio" aria-labelledby="h1">
+ <div class="quadro">
+  <img src="img/carro-na-pista.webp" width="1600" height="1200" alt="Carro amarelo passando rápido numa avenida arborizada, com as faixas da pista no chão" fetchpriority="high">
+  <div class="hero-txt">
+   <span class="placa">Diagnóstico no elevador</span>
+   <h1 id="h1"><span class="ln"><span>O carro</span></span><span class="ln"><span>na <span class="risco">linha.</span></span></span></h1>
+   <p>Pneus, alinhamento, balanceamento, freios e suspensão. Seu carro sobe no elevador, você vê o que achamos e só troca o que autorizar.</p>
+   <div class="acoes">
+    <a class="btn" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex!%20Vi%20o%20site%20conceito%20Calibra%20Auto%20Center%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="hero"><svg aria-hidden="true"><use href="#wa"/></svg>Agendar diagnóstico<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+    <a class="btn-fantasma" href="#leia-o-pneu">Ler o meu pneu</a>
+   </div>
+  </div>
+  <div id="concept"><span>Projeto conceitual · feito pela Nex</span><button type="button" aria-label="Fechar aviso de projeto conceitual">×</button></div>
+ </div>
+ <div class="zebra wrap" aria-hidden="true"><i></i></div>
+</section>
+
+<section class="sec" id="sintomas" aria-labelledby="t-sint">
+ <div class="wrap">
+  <div class="sint-cab">
+   <h2 id="t-sint" class="rv">O carro avisa antes.</h2>
+   <p class="lead rv">Puxa, treme, bate, chia. Cada sinal aponta para um lugar diferente embaixo do carro.</p>
+  </div>
+  <ul class="avisos" id="avisos">
+   <li class="aviso">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="34" r="20" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="30" cy="34" r="5" fill="currentColor"/><path d="M12 34h13M35 34h13M30 39v15" stroke="currentColor" stroke-width="5"/><path d="M42 8c9 2 15 8 17 16" fill="none" stroke="#FF6A13" stroke-width="5" stroke-linecap="round"/><path d="M52 22l7 4 3-8" fill="none" stroke="#FF6A13" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Puxa</b><p>Na reta, o volante vai sozinho para um lado.</p>
+   </li>
+   <li class="aviso">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="32" r="4.5" fill="currentColor"/><path d="M16 32h11M37 32h11M32 37v13" stroke="currentColor" stroke-width="5"/><path d="M6 22l-3 5 3 5-3 5 3 5M58 22l3 5-3 5 3 5-3 5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Treme</b><p>O volante vibra lá pelos 80, 100 km/h.</p>
+   </li>
+   <li class="aviso">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M2 54h14c6 0 8-12 16-12s10 12 16 12h14" fill="none" stroke="#FFD000" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="27" r="13" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="27" r="3.5" fill="currentColor"/><path d="M12 10l5 5M52 10l-5 5M32 2v6" stroke="#FFD000" stroke-width="4" stroke-linecap="round"/></svg>
+    <b>Toc-toc</b><p>Batida na frente quando passa na lombada.</p>
+   </li>
+   <li class="aviso">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="34" r="20" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="26" cy="34" r="7" fill="currentColor"/><path d="M10 20a20 20 0 0 1 12-6" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M50 22c4 3 6 7 6 12s-2 9-6 12M44 27c2 2 3 4 3 7s-1 5-3 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+    <b>Chiii</b><p>A freada chia ou o pedal ficou fundo.</p>
+   </li>
+  </ul>
+  <div class="medo rv">
+   <svg viewBox="0 0 92 92" aria-hidden="true"><rect x="6" y="14" width="56" height="70" rx="14" fill="#FFFFFF"/><path d="M18 32h32M18 44h32M18 56h22" stroke="#121212" stroke-width="5" stroke-linecap="round"/><path d="M18 68h14" stroke="#FF6A13" stroke-width="5" stroke-linecap="round"/><circle cx="66" cy="62" r="20" fill="#FFD000"/><path d="M57 62.5l6 6 12-13" fill="none" stroke="#121212" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <p>E aquele medo de entrar para alinhar e sair com uma lista de peças?<strong>Aqui você vê a peça, ouve o porquê e autoriza item por item.</strong></p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="leia-o-pneu" aria-labelledby="t-pneu" style="padding-top:0">
+ <div class="wrap">
+  <div class="palco">
+   <div class="palco-cab">
+    <h2 id="t-pneu">Leia o seu <span class="risco">pneu.</span></h2>
+    <p>Arraste para gastar a banda de rodagem. As barrinhas <b>amarelas</b> no fundo do sulco são o TWI, o limite de 1,6 mm.</p>
+   </div>
+   <div class="palco-grade">
+    <div class="cena" id="cena">
+     <div class="brilho" aria-hidden="true"></div>
+     <div class="chao" aria-hidden="true"></div>
+     <canvas id="pneu" role="img" aria-label="Pneu em 3D com 8,0 milímetros de sulco, rodando bem"></canvas>
+     <svg class="fallback" id="fallback" viewBox="0 0 200 200" hidden aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#1A1A1A"/><circle cx="100" cy="100" r="92" fill="none" stroke="#2C2C2C" stroke-width="10" stroke-dasharray="6 5"/><circle cx="100" cy="100" r="58" fill="#BDBAB1"/><circle cx="100" cy="100" r="16" fill="#FFD000"/><g stroke="#121212" stroke-width="10" stroke-linecap="round"><path d="M100 84V48M115 95l34-11M109 113l21 29M91 113l-21 29M85 95l-34-11"/></g></svg>
+     <span class="lado fora" id="l-fora" aria-hidden="true">lado de fora</span>
+     <span class="lado dentro" id="l-dentro" aria-hidden="true">lado de dentro</span>
+     <p class="dica" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Arraste o pneu para girar</p>
+    </div>
+    <div class="painel">
+     <div class="modos" role="group" aria-label="Modo de leitura">
+      <button type="button" id="b-sulco" aria-pressed="true" aria-controls="m-sulco">Quanto falta</button>
+      <button type="button" id="b-irreg" aria-pressed="false" aria-controls="m-irreg">Como gastou</button>
+     </div>
+     <div id="m-sulco">
+      <div class="leitura"><output id="mm" for="gasto" aria-hidden="true">8,0</output><span aria-hidden="true">mm</span></div>
+      <p class="etiqueta" id="etiqueta" data-st="bem">Rodando bem</p>
+      <div class="faixa">
+       <label for="gasto">Gaste o pneu <span>novo → careca</span></label>
+       <input type="range" id="gasto" min="0" max="7" step="0.1" value="0" aria-valuetext="8,0 milímetros de sulco, rodando bem">
+       <div class="regua" aria-hidden="true"><span style="left:0%">8</span><span style="left:28.57%">6</span><span style="left:57.14%">4</span><span style="left:71.43%">3</span><span class="twi" style="left:91.43%">TWI 1,6</span></div>
+      </div>
+      <p class="explica" id="explica" aria-live="polite">Sulco de sobra para tirar a água do caminho. Mantenha a calibragem em dia.</p>
+     </div>
+     <div id="m-irreg" hidden>
+      <fieldset class="irreg">
+       <legend>Onde ele gastou mais?</legend>
+       <div class="opcoes">
+        <label class="chip"><input type="radio" name="irr" value="dentro" checked><span>Só por dentro</span></label>
+        <label class="chip"><input type="radio" name="irr" value="fora"><span>Só por fora</span></label>
+        <label class="chip"><input type="radio" name="irr" value="centro"><span>No centro</span></label>
+        <label class="chip"><input type="radio" name="irr" value="degraus"><span>Em degraus</span></label>
+       </div>
+      </fieldset>
+      <div class="causa" aria-live="polite"><b id="causa-t">Alinhamento</b><p id="causa-p">A roda trabalha fechada ou inclinada para dentro, e o ombro interno paga a conta.</p></div>
+      <p class="nota">Isso é uma pista, não um diagnóstico. Quem confirma é a inspeção com o carro no elevador.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="pedido" id="monte-o-pedido">
+   <span class="placa">Último passo</span>
+   <div>
+    <h3>O que o carro anda fazendo?</h3>
+    <fieldset>
+     <legend>Marque tudo o que você sente</legend>
+     <div class="opcoes" id="sintomas-op">
+      <label class="chip"><input type="checkbox" value="volante puxando"><span>Volante puxando</span></label>
+      <label class="chip"><input type="checkbox" value="volante tremendo"><span>Volante tremendo</span></label>
+      <label class="chip"><input type="checkbox" value="barulho na frente"><span>Barulho na frente</span></label>
+      <label class="chip"><input type="checkbox" value="freio chiando"><span>Freio chiando</span></label>
+      <label class="chip"><input type="checkbox" value="pneu careca"><span>Pneu careca</span></label>
+      <label class="chip"><input type="checkbox" value="revisão de viagem"><span>Revisão de viagem</span></label>
+     </div>
+    </fieldset>
+    <label class="campo" for="modelo">Modelo e ano do carro<input id="modelo" type="text" autocomplete="off" maxlength="40" placeholder="Ex.: HB20 2019"></label>
+   </div>
+   <div>
+    <div class="recibo">
+     <h4>Seu pedido chega assim</h4>
+     <p id="previa" aria-live="polite">Oi, Calibra! Quero agendar um diagnóstico com o carro no elevador.</p>
+    </div>
+    <div class="envia">
+     <a class="btn escuro" id="wa-sim" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex!%20Vi%20o%20site%20conceito%20Calibra%20Auto%20Center%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio.%20No%20meu%20site%2C%20o%20pedido%20do%20cliente%20chegaria%20assim%3A%20%E2%80%9COi%2C%20Calibra!%20Quero%20agendar%20um%20diagn%C3%B3stico%20com%20o%20carro%20no%20elevador.%E2%80%9D" target="_blank" rel="noopener" data-nex-label="simulador"><svg aria-hidden="true"><use href="#wa"/></svg>Agendar diagnóstico<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+     <small>A mensagem abre pronta no WhatsApp. Você revisa antes de enviar.</small>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="servicos" aria-labelledby="t-serv" style="padding-top:clamp(24px,3vw,40px)">
+ <div class="wrap">
+  <div class="serv-cab">
+   <h2 id="t-serv" class="rv">Tudo o que encosta no chão.</h2>
+   <p class="lead rv">Do pneu ao amortecedor: o que faz o carro andar reto, frear firme e passar na lombada calado.</p>
+  </div>
+  <ol class="pilha" id="pilha">
+   <li style="--i:0"><article class="card c-sinal">
+    <div class="txt"><span class="placa" style="background:var(--asfalto);color:var(--branco)">Pneu careca</span><h3>Pneus</h3><p>Medimos o sulco dos quatro, conferimos a data de fabricação e dizemos qual ainda roda. Montagem, rodízio e conserto de furo.</p>
+    <a class="ir" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex!%20Vi%20o%20site%20conceito%20Calibra%20Auto%20Center%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="servico-pneus"><svg aria-hidden="true"><use href="#wa"/></svg>Falar sobre pneus<span class="sr"> (abre o WhatsApp em nova aba)</span></a></div>
+    <div class="midia"><img src="img/roda-chave-impacto.webp" width="1200" height="800" alt="Mão com parafusadeira apertando os parafusos de uma roda de liga leve" loading="lazy"></div>
+   </article></li>
+   <li style="--i:1"><article class="card c-asfalto">
+    <div class="txt"><span class="placa">Volante puxando ou tremendo</span><h3>Alinhamento e balanceamento</h3><p>Puxou para o lado, é alinhamento. Tremeu em velocidade, quase sempre é balanceamento. Você leva a folha da máquina com o antes e o depois.</p>
+    <a class="ir" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex!%20Vi%20o%20site%20conceito%20Calibra%20Auto%20Center%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="servico-alinhamento"><svg aria-hidden="true"><use href="#wa"/></svg>Falar sobre alinhamento<span class="sr"> (abre o WhatsApp em nova aba)</span></a></div>
+    <div class="midia"><img src="img/carro-cinza-garagem.webp" width="1200" height="801" alt="Carro cinza parado de frente, com as rodas dianteiras retas" loading="lazy" style="object-position:30% 70%"></div>
+   </article></li>
+   <li style="--i:2"><article class="card c-cone">
+    <div class="txt"><span class="placa">Freio chiando</span><h3>Freios</h3><p>Pastilha, disco e fluido. Pedal fundo ou carro puxando na freada pedem olhada no mesmo dia.</p>
+    <a class="ir" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex!%20Vi%20o%20site%20conceito%20Calibra%20Auto%20Center%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="servico-freios"><svg aria-hidden="true"><use href="#wa"/></svg>Falar sobre freios<span class="sr"> (abre o WhatsApp em nova aba)</span></a></div>
+    <div class="midia" style="background:var(--asfalto)">
+     <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><radialGradient id="gd" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#D8D6D0"/><stop offset=".6" stop-color="#9C9A94"/><stop offset="1" stop-color="#5E5C58"/></radialGradient><radialGradient id="gh" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#6A6864"/><stop offset="1" stop-color="#2A2928"/></radialGradient><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE04D"/><stop offset=".55" stop-color="#FFD000"/><stop offset="1" stop-color="#C99F00"/></linearGradient></defs>
+      <g stroke="rgba(255,255,255,.07)" stroke-width="40"><path d="M-40 420L660 120M-40 540L660 240"/></g>
+      <ellipse cx="290" cy="420" rx="190" ry="22" fill="#000" opacity=".55"/>
+      <circle cx="280" cy="235" r="172" fill="url(#gd)"/>
+      <g fill="none" stroke="#7E7C77" stroke-width="1.2" opacity=".7"><circle cx="280" cy="235" r="160"/><circle cx="280" cy="235" r="146"/><circle cx="280" cy="235" r="132"/><circle cx="280" cy="235" r="118"/><circle cx="280" cy="235" r="104"/></g>
+      <g fill="#3A3936" id="furos"></g>
+      <circle cx="280" cy="235" r="82" fill="url(#gh)"/>
+      <circle cx="280" cy="235" r="34" fill="#1A1A1A"/>
+      <g fill="#C9C7C1"><circle cx="280" cy="180" r="9"/><circle cx="332" cy="218" r="9"/><circle cx="312" cy="280" r="9"/><circle cx="248" cy="280" r="9"/><circle cx="228" cy="218" r="9"/></g>
+      <path d="M410 92a190 190 0 0 1 58 176l-78-14a112 112 0 0 0-34-104Z" fill="url(#gc)" stroke="#121212" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M420 128a160 160 0 0 1 30 92" fill="none" stroke="#FFF2A8" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+      <text x="392" y="210" transform="rotate(68 404 196)" font-family="Archivo,sans-serif" font-weight="900" font-size="26" fill="#121212" style="font-stretch:125%">CALIBRA</text>
+     </svg>
+    </div>
+   </article></li>
+   <li style="--i:3"><article class="card c-branco">
+    <div class="txt"><span class="placa" style="background:var(--cone)">Barulho na lombada</span><h3>Suspensão</h3><p>Amortecedor, bandeja, bieleta, pivô. O toc-toc tem nome, e você vê qual é antes de autorizar.</p>
+    <a class="ir" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex!%20Vi%20o%20site%20conceito%20Calibra%20Auto%20Center%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="servico-suspensao"><svg aria-hidden="true"><use href="#wa"/></svg>Falar sobre suspensão<span class="sr"> (abre o WhatsApp em nova aba)</span></a></div>
+    <div class="midia" style="background:var(--concreto)">
+     <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#2B2B2B"/><stop offset=".45" stop-color="#6A6A6A"/><stop offset="1" stop-color="#1A1A1A"/></linearGradient><linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#A7A59F"/><stop offset=".4" stop-color="#F4F3EF"/><stop offset="1" stop-color="#8A8883"/></linearGradient><linearGradient id="gy" x1="0" x2="1"><stop offset="0" stop-color="#C99F00"/><stop offset=".45" stop-color="#FFE04D"/><stop offset="1" stop-color="#D9AE00"/></linearGradient></defs>
+      <g stroke="#D3D0C8" stroke-width="44"><path d="M-40 400L660 200M-40 520L660 320"/></g>
+      <ellipse cx="300" cy="432" rx="120" ry="14" fill="#121212" opacity=".25"/>
+      <rect x="268" y="40" width="64" height="40" rx="10" fill="url(#gs)"/>
+      <rect x="226" y="76" width="148" height="22" rx="11" fill="#121212"/>
+      <rect x="286" y="96" width="28" height="150" rx="8" fill="url(#gm)"/>
+      <rect x="262" y="232" width="76" height="186" rx="22" fill="url(#gs)"/>
+      <rect x="250" y="388" width="100" height="34" rx="14" fill="#121212"/>
+      <circle cx="300" cy="405" r="9" fill="#6A6A6A"/>
+      <rect x="236" y="316" width="128" height="20" rx="10" fill="#121212"/>
+      <g id="mola" fill="none" stroke-linecap="round"></g>
+     </svg>
+    </div>
+   </article></li>
+   <li style="--i:4"><article class="card c-asfalto">
+    <div class="txt"><span class="placa" style="background:var(--branco)">Pé na estrada</span><h3>Revisão de viagem</h3><p>Pneus, estepe, freios, suspensão e luzes conferidos antes de sair, com a lista do que vimos no seu WhatsApp.</p>
+    <a class="ir" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex!%20Vi%20o%20site%20conceito%20Calibra%20Auto%20Center%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="servico-viagem"><svg aria-hidden="true"><use href="#wa"/></svg>Falar sobre a viagem<span class="sr"> (abre o WhatsApp em nova aba)</span></a></div>
+    <div class="midia"><img src="img/carro-estrada-entardecer.webp" width="1000" height="1250" alt="Carro prateado de faróis acesos numa estrada ao entardecer, com serra ao fundo" loading="lazy" style="object-position:50% 62%"></div>
+   </article></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec" id="como-funciona" aria-labelledby="t-como" style="padding-top:0">
+ <div class="wrap">
+  <div class="amarelo">
+   <h2 id="t-como" class="rv">Quatro paradas até o volante reto.</h2>
+   <div class="rota" id="rota">
+    <div class="pista" aria-hidden="true">
+     <svg class="carro" viewBox="0 0 136 72"><rect x="22" y="3" width="24" height="11" rx="5" fill="#000"/><rect x="92" y="3" width="24" height="11" rx="5" fill="#000"/><rect x="22" y="58" width="24" height="11" rx="5" fill="#000"/><rect x="92" y="58" width="24" height="11" rx="5" fill="#000"/><path d="M14 10h96c14 0 22 10 22 26s-8 26-22 26H14C7 62 4 52 4 36S7 10 14 10Z" fill="#FFD000"/><path d="M78 15h10c7 0 11 9 11 21s-4 21-11 21H78c3-6 4-13 4-21s-1-15-4-21Z" fill="#2B2B2B"/><path d="M22 17h9c-2 5-3 12-3 19s1 14 3 19h-9c-3-5-4-12-4-19s1-14 4-19Z" fill="#2B2B2B"/><path d="M36 15h40c3 6 4 13 4 21s-1 15-4 21H36c-2-6-3-13-3-21s1-15 3-21Z" fill="#F2C200"/><rect x="40" y="31" width="34" height="10" rx="5" fill="#FF6A13"/><path d="M80 8l6-5h4l-3 7zM80 64l6 5h4l-3-7z" fill="#121212"/><rect x="124" y="16" width="6" height="11" rx="3" fill="#fff"/><rect x="124" y="45" width="6" height="11" rx="3" fill="#fff"/><rect x="4" y="18" width="4" height="9" rx="2" fill="#FF6A13"/><rect x="4" y="45" width="4" height="9" rx="2" fill="#FF6A13"/></svg>
+    </div>
+    <ol class="passos" id="passos">
+     <li class="passo"><span class="n">1</span><h3>Você conta</h3><p>Manda o sintoma no WhatsApp. Um áudio do barulho ajuda muito.</p></li>
+     <li class="passo"><span class="n">2</span><h3>Sobe no elevador</h3><p>Pneus, suspensão e freios olhados por baixo, com você perto se quiser.</p></li>
+     <li class="passo"><span class="n">3</span><h3>Você decide</h3><p>Orçamento por item, separado entre o que é urgente e o que pode esperar.</p></li>
+     <li class="passo"><span class="n">4</span><h3>Teste de rua</h3><p>A gente roda com o carro antes de devolver, e você confere o volante.</p></li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="compromisso" aria-labelledby="t-comp" style="padding-top:0">
+ <div class="wrap">
+  <div class="preto">
+   <div>
+    <h2 id="t-comp" class="rv">Nenhuma peça trocada <em>sem o seu ok.</em></h2>
+    <ul class="compromissos">
+     <li class="rv"><svg aria-hidden="true"><use href="#ok"/></svg>Foto ou vídeo de cada peça com problema, direto no seu WhatsApp.</li>
+     <li class="rv"><svg aria-hidden="true"><use href="#ok"/></svg>Orçamento por item, separado em urgente e pode esperar.</li>
+     <li class="rv"><svg aria-hidden="true"><use href="#ok"/></svg>A peça trocada volta com você, no porta-malas.</li>
+     <li class="rv"><svg aria-hidden="true"><use href="#ok"/></svg>Folha do alinhamento com os ângulos de antes e de depois.</li>
+    </ul>
+   </div>
+   <div class="arco rv">
+    <div class="foto"><img src="img/mecanico-capo-aberto.webp" width="1200" height="675" alt="Mecânico de uniforme examinando o motor de um carro com o capô aberto" loading="lazy"></div>
+    <span class="placa">Da faixa amarela pra lá, você acompanha tudo</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="duvidas" aria-labelledby="t-duv" style="padding-top:0">
+ <div class="wrap">
+  <div class="branco">
+   <h2 id="t-duv">Perguntas de quem já levou susto.</h2>
+   <div class="duvidas">
+    <details><summary>Quanto custa o diagnóstico?<i aria-hidden="true"></i></summary><p>O valor é combinado na conversa, antes de você trazer o carro. Nada é cobrado sem estar combinado.</p></details>
+    <details><summary>Preciso trocar os quatro pneus de uma vez?<i aria-hidden="true"></i></summary><p>Nem sempre. Se dois estão bons, dá para trocar só o par do mesmo eixo. A gente mostra a medida de cada pneu antes.</p></details>
+    <details><summary>Alinhamento e balanceamento não são a mesma coisa?<i aria-hidden="true"></i></summary><p>Não. Alinhamento acerta o ângulo das rodas: volante puxando e pneu gastando de lado. Balanceamento acerta o peso da roda: volante tremendo em velocidade.</p></details>
+    <details><summary>E se eu não quiser fazer tudo agora?<i aria-hidden="true"></i></summary><p>Você escolhe. O orçamento vem separado, e o que pode esperar fica anotado para a próxima visita.</p></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="agendar" aria-labelledby="t-fim" style="padding-top:0;padding-bottom:0">
+ <div class="wrap">
+  <div class="final">
+   <div>
+    <h2 id="t-fim" class="rv">Bora pôr o carro na <span class="risco">linha?</span></h2>
+    <p class="rv">Mande o modelo e o que ele está fazendo. A gente responde com o horário livre no elevador.</p>
+    <a class="btn escuro rv" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex!%20Vi%20o%20site%20conceito%20Calibra%20Auto%20Center%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="final"><svg aria-hidden="true"><use href="#wa"/></svg>Agendar diagnóstico<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+   </div>
+   <div class="arco"><div class="foto"><img src="img/carro-preto-porto.webp" width="1000" height="1250" alt="Carro esportivo preto parado num pátio de asfalto ao pôr do sol" loading="lazy" style="object-position:40% 70%"></div></div>
+   <div class="zebra" aria-hidden="true"><i></i></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="rodape wrap">
+ <a class="logo" href="#inicio" aria-label="Calibra Auto Center, voltar ao início"><svg aria-hidden="true"><use href="#marca"/></svg><span>Calibra</span></a>
+ <p>Pneus, alinhamento, balanceamento, freios e suspensão para o carro do dia a dia.</p>
+ <p>Projeto conceitual criado pela Nex. Calibra Auto Center é uma marca fictícia.</p>
+</footer>
+
+<a class="wa-fixo fora" id="wa-fixo" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex!%20Vi%20o%20site%20conceito%20Calibra%20Auto%20Center%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="flutuante"><svg aria-hidden="true"><use href="#wa"/></svg><span class="sr">Agendar diagnóstico (abre o WhatsApp em nova aba)</span></a>
+
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cel=matchMedia('(max-width: 860px)');
+const BASE='Olá, Nex! Vi o site conceito Calibra Auto Center e quero um site assim para o meu negócio.';
+const WA='https://wa.me/5561984505016?text=';
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=v=>v.toFixed(1).replace('.',',');
+const track=(a,d)=>{window.NexMetrics&&NexMetrics.track('simulador_uso',Object.assign({acao:a},d||{}))};
+
+/* selo */
+const selo=$('#concept');$('button',selo).addEventListener('click',()=>{selo.hidden=true});
+const moverSelo=()=>{(cel.matches&&innerWidth<=600?$('.hero-txt'):$('.quadro')).append(selo)};moverSelo();
+
+/* menu */
+const abre=$('.abre'),nav=$('#nav');let aberto=false;
+function menu(on){aberto=on;abre.setAttribute('aria-expanded',on);abre.lastChild.textContent=on?'Fechar':'Menu';nav.inert=cel.matches&&!on}
+menu(false);cel.addEventListener('change',()=>{menu(false);moverSelo()});
+abre.addEventListener('click',()=>{menu(!aberto);if(aberto)nav.querySelector('a').focus()});
+nav.addEventListener('click',e=>{if(e.target.closest('a')&&cel.matches)menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&aberto){menu(false);abre.focus()}});
+
+/* revelar */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(el=>io.observe(el))}else $$('.rv').forEach(el=>el.classList.add('in'));
+
+/* desenhos: furos do disco e mola */
+(()=>{const g=$('#furos');let s='';for(let k=0;k<3;k++){const r=[150,128,106][k];for(let i=0;i<14;i++){const a=(i/14)*Math.PI*2+k*.22;s+=`<circle cx="${(280+Math.cos(a)*r).toFixed(1)}" cy="${(235+Math.sin(a)*r).toFixed(1)}" r="5.2"/>`}}g.innerHTML=s;
+const m=$('#mola');let back='',front='';const top=110,bot=318,n=7,h=(bot-top)/n;for(let i=0;i<n;i++){const y=top+i*h;back+=`<path d="M380 ${(y+h*.5).toFixed(1)}C380 ${(y+h*.5-14).toFixed(1)} 220 ${(y-14).toFixed(1)} 220 ${y.toFixed(1)}" stroke="#9A7800" stroke-width="20"/>`;front+=`<path d="M220 ${y.toFixed(1)}C220 ${(y+14).toFixed(1)} 380 ${(y+h*.5+14).toFixed(1)} 380 ${(y+h*.5).toFixed(1)}" stroke="url(#gy)" stroke-width="22"/><path d="M234 ${(y+5).toFixed(1)}C260 ${(y+14).toFixed(1)} 330 ${(y+h*.5+12).toFixed(1)} 362 ${(y+h*.5+8).toFixed(1)}" stroke="#FFF2A8" stroke-width="4" opacity=".7"/>`}m.innerHTML=back+front})();
+
+/* ===== pneu 3D ===== */
+const cv=$('#pneu'),cena=$('#cena');
+const P3=(()=>{
+ let gl=null;try{gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'})}catch(e){}
+ if(!gl)return null;
+ const H=`
+uniform float uDepth;uniform vec4 uW;
+const float PI2=6.28318531;
+float gm(float d,float hw,float aa){return 1.-smoothstep(hw-aa,hw+aa,d);}
+vec4 tread(float th,float tz){
+ float u=th/PI2,a=abs(tz);
+ float fi=1.-smoothstep(-1.15,.25,tz),fo=smoothstep(-.25,1.15,tz),fc=1.-smoothstep(0.,.8,a);
+ float cp=.5+.5*sin(u*PI2*9.+tz*.6);cp=smoothstep(.35,1.,cp)*(.8+.2*sin(u*PI2*27.));
+ float f=dot(uW,vec4(fi,fo,fc,cp));
+ float top=clamp(uDepth-6.6*f,.25,8.);
+ float aa=.018;
+ float c1=gm(abs(a-.21),.058,aa),c2=gm(abs(a-.62),.062,aa);
+ float g=max(c1,c2);
+ float v=fract(u*64.+tz*.2)-.5;
+ g=max(g,smoothstep(.66,.74,a)*gm(abs(v),.1,.05));
+ float v2=fract(u*32.+tz*.6)-.5;
+ g=max(g,smoothstep(.26,.3,a)*(1.-smoothstep(.53,.57,a))*gm(abs(v2),.045,.035));
+ float v3=fract(u*64.+tz*1.4)-.5;
+ float sp=(1.-smoothstep(.1,.15,a))*gm(abs(v3),.025,.02);
+ float tw=fract(u*6.)-.5;
+ float twi=gm(abs(tw),.014,.005)*g*(c1+c2);
+ float h=mix(top,min(top,1.6*clamp(twi,0.,1.)),g);
+ h=mix(h,min(h,4.),sp);
+ return vec4(h,clamp(twi,0.,1.),g,top);
+}`;
+ const VS=`#version 300 es
+precision highp float;precision highp int;
+layout(location=0) in vec4 aP;layout(location=1) in vec3 aT;
+uniform mat4 uM,uVP;uniform float uSpin,uK;uniform int uPart;
+out vec3 vW,vN,vTp,vTc,vT;out float vR;
+${H}
+void main(){
+ float r=aP.x;
+ if(uPart==0&&aT.z>0.)r-=uK*(8.-tread(aT.x,aT.y).x)*aT.z;
+ float th=aT.x+(uPart==4?0.:uSpin);float c=cos(th),s=sin(th);
+ vec3 p=vec3(r*c,r*s,aP.y);
+ mat3 m=mat3(uM);vec4 w=uM*vec4(p,1.);
+ vW=w.xyz;vN=m*vec3(aP.z*c,aP.z*s,aP.w);vTp=m*vec3(-aP.w*c,-aP.w*s,aP.z);vTc=m*vec3(-s,c,0.);vT=aT;vR=r;
+ gl_Position=uVP*w;
+}`;
+ const FS=`#version 300 es
+precision highp float;precision highp int;
+in vec3 vW,vN,vTp,vTc,vT;in float vR;
+uniform vec3 uCam;uniform int uPart;uniform float uK;
+out vec4 o;
+${H}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+vec3 env(vec3 R){
+ vec3 e=mix(vec3(.16),vec3(.95,.96,.98),smoothstep(-.5,.75,R.y));
+ e+=vec3(2.2)*smoothstep(.09,.0,abs(R.x+.38))*smoothstep(-.1,.3,R.y);
+ e+=vec3(1.,.8,.1)*.8*smoothstep(.07,0.,abs(R.y-.15+R.x*.2));
+ return e;
+}
+void main(){
+ vec3 N=normalize(vN),V=normalize(uCam-vW);
+ vec3 base=vec3(.016);float ks=.05,pw=16.,met=0.,ao=1.;vec3 add=vec3(0.);
+ if(uPart==4)N=normalize(cross(dFdx(vW),dFdy(vW)));
+ if(uPart==0){
+  vec4 t=tread(vT.x,vT.y);float w=vT.z;
+  if(w>.001){
+   float e=.006,et=.0008;
+   float dz=(tread(vT.x,vT.y+e).x-tread(vT.x,vT.y-e).x)/(2.*e*.27);
+   float dt=(tread(vT.x+et,vT.y).x-tread(vT.x-et,vT.y).x)/(2.*et*max(vR,.5));
+   N=normalize(N-uK*w*(dz*normalize(vTp)+dt*normalize(vTc)));
+   float dep=t.w-t.x;ao=1.-.7*w*clamp(dep/5.,0.,1.);
+   float worn=clamp((8.-t.w)/7.,0.,1.)*(1.-t.z)*w;
+   base=mix(vec3(.016),vec3(.045),worn);ks=mix(.05,.22,worn);pw=mix(16.,46.,worn);
+   base=mix(base,vec3(1.,.62,0.)*.55,t.y*w);
+   add=vec3(1.,.62,0.)*.12*t.y*w;
+  }
+  float y=vT.y;
+  if(y>1.3){
+   float ring=gm(abs(y-1.95),.02,.008)+gm(abs(y-2.45),.012,.006);
+   base+=vec3(.012)*ring;ks+=.08*ring;
+   float tw=(fract(vT.x/PI2*6.)-.5)*PI2/6.;float k=(y-1.42)/.2;
+   float tri=step(0.,k)*step(k,1.)*step(abs(tw),.045*k+.004);
+   base=mix(base,vec3(1.,.62,0.)*.6,tri);
+  }
+ }else if(uPart==1){
+  float r=vR,th=vT.x,seg=PI2/5.;
+  float a=mod(th+seg*.5,seg)-seg*.5;
+  if(r>.19&&r<.585){
+   float d1=abs(a)*r;float sp=step(d1,.052+.03*(.45-r))*step(r,.43);
+   float off=max(r-.3,0.)*.46;float d2=abs(abs(a)*r-off);sp=max(sp,step(.3,r)*step(d2,.03+.01*(.6-r)));
+   if(sp<.5)discard;
+  }
+  base=vec3(.55,.56,.58);met=1.;ks=.8;pw=90.;
+  if(r<.6&&r>.19)base*=.92;
+  float a2=mod(th,seg)-seg*.5;vec2 q=vec2(r*cos(a2)-.158,r*sin(a2));
+  if(length(q)<.024&&r<.19){base=vec3(.1);ks=.9;}
+  if(r<.118){base=vec3(1.,.62,0.);met=0.;ks=.6;pw=70.;}
+  if(r<.05)base=vec3(.015);
+ }else if(uPart==2){base=vec3(.05);met=1.;ks=.3;pw=30.;ao=.55;}
+ else if(uPart==3){
+  base=vec3(.30,.30,.31)*(.88+.12*sin(vR*900.));met=1.;ks=.5;pw=40.;
+  if(vR<.21){base=vec3(.08);}
+  float seg=PI2/14.;
+  for(int k=0;k<3;k++){float rr=.27+.075*float(k);float a=mod(vT.x+float(k)*.22+seg*.5,seg)-seg*.5;vec2 q=vec2(vR*cos(a)-rr,vR*sin(a));if(length(q)<.012&&vR>.22)base=vec3(.01);}
+  ao=.75;
+ }else{base=vec3(1.,.144,.0065);met=0.;ks=.7;pw=60.;}
+ if(dot(N,V)<0.)N=-N;
+ vec3 L1=normalize(vec3(-.5,.75,.7)),L2=normalize(vec3(.9,.1,.4)),L3=normalize(vec3(.4,.5,-.8));
+ vec3 C1=vec3(2.7,2.6,2.45),C2=vec3(.5,.55,.65),C3=vec3(1.5,1.45,1.3);
+ vec3 dif=vec3(0.),spc=vec3(0.);
+ vec3 Ls[3];Ls[0]=L1;Ls[1]=L2;Ls[2]=L3;vec3 Cs[3];Cs[0]=C1;Cs[1]=C2;Cs[2]=C3;
+ for(int i=0;i<3;i++){float nl=max(dot(N,Ls[i]),0.);dif+=Cs[i]*nl;vec3 hh=normalize(Ls[i]+V);spc+=Cs[i]*pow(max(dot(N,hh),0.),pw)*nl;}
+ vec3 amb=mix(vec3(.04),vec3(.3,.3,.32),N.y*.5+.5);
+ float fr=pow(1.-max(dot(N,V),0.),4.);
+ vec3 col;
+ if(met>.5){vec3 R=reflect(-V,N);col=(base*(env(R)+.3*dif+amb)+spc*ks*.5)*ao;}
+ else col=(base*(dif+amb)+spc*ks)*ao+fr*vec3(.09)*ao+add;
+ col=aces(col*1.05);
+ o=vec4(pow(col,vec3(1./2.2)),1.);
+}`;
+ const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x};
+ const pg=gl.createProgram();
+ try{gl.attachShader(pg,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pg))}catch(e){console.warn(e);return null}
+ const U={};['uM','uVP','uSpin','uK','uPart','uDepth','uW','uCam'].forEach(n=>U[n]=gl.getUniformLocation(pg,n));
+ const norm=pts=>{for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];const tr=b.r-a.r,tz=b.z-a.z,l=Math.hypot(tr,tz)||1;pts[i].nr=-tz/l;pts[i].nz=tr/l}return pts};
+ function perfilPneu(){
+  const HW=.27,out=[],side=s=>{const a=[];for(let i=0;i<=30;i++){const t=i/30;a.push({r:.655+(.93-.655)*t,z:s*(.275+.055*t+.045*Math.sin(Math.PI*Math.pow(t,.8)))})}return a},
+  ombro=s=>{const a=[];for(let i=1;i<20;i++){const f=i/20*Math.PI/2;a.push({r:.93+.07*Math.sin(f),z:s*(.27+.06*Math.cos(f))})}return a};
+  const tr=[];const NTR=170;for(let i=0;i<=NTR;i++){const z=HW-2*HW*i/NTR,q=z/HW;tr.push({r:1+.012*(1-q*q),z,tread:1})}
+  const pts=[...side(1),...ombro(1),...tr,...ombro(-1).reverse(),...side(-1).reverse()];
+  norm(pts);
+  const i0=pts.findIndex(p=>p.tread),i1=pts.length-1-[...pts].reverse().findIndex(p=>p.tread);
+  for(let i=i0;i<=i1;i++){pts[i].tz=pts[i].z/HW;pts[i].w=1}
+  let s=0;for(let i=i0-1;i>=0;i--){s+=Math.hypot(pts[i].r-pts[i+1].r,pts[i].z-pts[i+1].z);pts[i].tz=1+s/HW;pts[i].w=1-Math.min(1,s/.085)**2}
+  s=0;for(let i=i1+1;i<pts.length;i++){s+=Math.hypot(pts[i].r-pts[i-1].r,pts[i].z-pts[i-1].z);pts[i].tz=-1-s/HW;pts[i].w=1-Math.min(1,s/.085)**2}
+  pts.forEach(p=>{if(p.w<0)p.w=0});
+  return pts;
+ }
+ function revolve(prof,t0,t1,nt,esc){
+  const np=prof.length,nv=(nt+1)*np,P=new Float32Array(nv*4),T=new Float32Array(nv*3);
+  let rc=0,zc=0;if(esc){prof.forEach(p=>{rc+=p.r;zc+=p.z});rc/=np;zc/=np}
+  for(let i=0;i<=nt;i++){const f=i/nt,th=t0+(t1-t0)*f,sc=esc?esc(f):1;
+   for(let j=0;j<np;j++){const p=prof[j],k=i*np+j;
+    P[k*4]=esc?rc+(p.r-rc)*sc:p.r;P[k*4+1]=esc?zc+(p.z-zc)*sc:p.z;P[k*4+2]=p.nr;P[k*4+3]=p.nz;
+    T[k*3]=th;T[k*3+1]=p.tz||0;T[k*3+2]=p.w||0}}
+  const I=new Uint32Array(nt*(np-1)*6);let q=0;
+  for(let i=0;i<nt;i++)for(let j=0;j<np-1;j++){const a=i*np+j,b=a+np;I[q++]=a;I[q++]=b;I[q++]=a+1;I[q++]=a+1;I[q++]=b;I[q++]=b+1}
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  const b1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,P,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);
+  const b2=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.bufferData(gl.ARRAY_BUFFER,T,gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,0);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);
+  gl.bindVertexArray(null);return{vao,n:I.length}
+ }
+ const PI2=Math.PI*2,fino=innerWidth<700;
+ const pneu=revolve(perfilPneu(),0,PI2,fino?720:1200);
+ const aro=(()=>{const a=[];for(let i=0;i<=50;i++){const r=i/50*.585;let z;if(r<.05)z=.224;else if(r<.13)z=.224-(r-.05)/.08*.03;else if(r<.19)z=.19;else z=.18+.046*Math.pow((r-.19)/.395,.7);a.push({r,z})}
+  [[.6,.232],[.615,.246],[.628,.258],[.645,.265],[.665,.266],[.682,.262],[.694,.253],[.70,.24]].forEach(([r,z])=>a.push({r,z}));return revolve(norm(a),0,PI2,240)})();
+ const barril=revolve(norm([{r:.6,z:.232},{r:.6,z:.1},{r:.6,z:-.05},{r:.6,z:-.25},{r:.45,z:-.25},{r:.2,z:-.25},{r:0,z:-.25}]),0,PI2,120);
+ const disco=(()=>{const a=[];for(let i=0;i<=30;i++){const r=.04+i/30*.49;a.push({r,z:r<.21?.09:.035})}a.push({r:.53,z:0},{r:.53,z:-.03});return revolve(norm(a),0,PI2,180)})();
+ const pin=(()=>{const a=[[.44,-.06],[.585,-.06],[.585,.15],[.44,.15],[.44,-.06]].map(([r,z])=>({r,z,nr:0,nz:1}));const c=2.35;return revolve(a,c-.45,c+.45,48,f=>Math.pow(Math.sin(Math.PI*f),.18))})();
+ gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+ const m4={mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o},
+  persp(f,a,n,fa){const t=1/Math.tan(f/2);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0])},
+  rx(r){const c=Math.cos(r),s=Math.sin(r);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1])},
+  ry(r){const c=Math.cos(r),s=Math.sin(r);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])},
+  tr(x,y,z){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1])}};
+ const DIST=4.75,YAW=-.92,TILT=.2;
+ const M=m4.mul(m4.tr(.04,-.02,0),m4.mul(m4.rx(TILT),m4.ry(YAW)));
+ let VP,dpr=1;
+ const cur={d:8,w:[0,0,0,0],s:0},tgt={d:8,w:[0,0,0,0],s:0};let raf=0,vis=true,pronto=false;
+ function tam(){dpr=Math.min(devicePixelRatio||1,fino?1.75:2);const w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(!w||!h)return;cv.width=w;cv.height=h;VP=m4.mul(m4.persp(26*Math.PI/180,w/h,.1,20),m4.tr(0,0,-DIST));rotulos();pedir()}
+ function proj(p){const w=m4.mul(VP,M);const x=w[0]*p[0]+w[4]*p[1]+w[8]*p[2]+w[12],y=w[1]*p[0]+w[5]*p[1]+w[9]*p[2]+w[13],ww=w[3]*p[0]+w[7]*p[1]+w[11]*p[2]+w[15];return[(x/ww*.5+.5)*100,(.5-y/ww*.5)*100]}
+ function rotulos(){const c=v=>Math.min(84,Math.max(14,v));const f=proj([Math.cos(-1.05)*1.01,Math.sin(-1.05)*1.01,.36]),d=proj([Math.cos(.62)*1.02,Math.sin(.62)*1.02,-.3]);
+  const lf=$('#l-fora'),ld=$('#l-dentro');lf.style.left=c(f[0]-4)+'%';lf.style.top=c(f[1]+3)+'%';ld.style.left=c(d[0]+4)+'%';ld.style.top=c(d[1]-4)+'%'}
+ function draw(){
+  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(pg);
+  gl.uniformMatrix4fv(U.uM,false,M);gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform3f(U.uCam,0,0,DIST);
+  gl.uniform1f(U.uK,.0085);gl.uniform1f(U.uDepth,cur.d);gl.uniform4fv(U.uW,cur.w);gl.uniform1f(U.uSpin,cur.s);
+  [[pneu,0],[aro,1],[barril,2],[disco,3],[pin,4]].forEach(([g,p])=>{gl.uniform1i(U.uPart,p);gl.bindVertexArray(g.vao);gl.drawElements(gl.TRIANGLES,g.n,gl.UNSIGNED_INT,0)});
+  pronto=true;
+ }
+ function loop(){raf=0;const k=reduz?1:.16;let mex=false;
+  const ap=(a,b)=>{const v=a+(b-a)*k;if(Math.abs(b-v)>.002)mex=true;return Math.abs(b-v)>.002?v:b};
+  cur.d=ap(cur.d,tgt.d);cur.w=cur.w.map((v,i)=>ap(v,tgt.w[i]));cur.s=ap(cur.s,tgt.s);
+  draw();if(mex)pedir()}
+ function pedir(){if(!raf&&vis&&VP)raf=requestAnimationFrame(loop)}
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;pedir()},{rootMargin:'200px'}).observe(cv);
+ if('ResizeObserver' in window)new ResizeObserver(tam).observe(cv);else addEventListener('resize',tam);
+ tam();
+ cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+ return{set(d,w){tgt.d=d;tgt.w=w;pedir()},giro(s){tgt.s=s;pedir()},get pronto(){return pronto}};
+})();
+if(!P3){cv.hidden=true;$("#fallback").removeAttribute("hidden");$('.dica').hidden=true}else{$$('.lado').forEach(l=>l.classList.add('on'))}
+
+/* ferramenta */
+const gasto=$('#gasto'),mm=$('#mm'),etq=$('#etiqueta'),exp=$('#explica'),bS=$('#b-sulco'),bI=$('#b-irreg'),mS=$('#m-sulco'),mI=$('#m-irreg');
+const EST={bem:['Rodando bem','Sulco de sobra para tirar a água do caminho. Mantenha a calibragem em dia.'],olho:['De olho no sulco','Ainda dentro da lei, mas na chuva ele já segura menos. Vale planejar a troca.'],trocar:['Hora de trocar','A banda encostou no TWI. Abaixo de 1,6 mm o pneu está fora do limite legal no Brasil.']};
+const IRR={dentro:['Só por dentro','Alinhamento','A roda trabalha fechada ou inclinada para dentro, e o ombro interno paga a conta.',[1,0,0,0]],fora:['Só por fora','Alinhamento','A roda trabalha aberta ou as curvas são feitas no limite, e o ombro externo gasta primeiro.',[0,1,0,0]],centro:['No centro','Calibragem','Pneu cheio demais: o meio encosta mais no chão do que as bordas.',[0,0,1,0]],degraus:['Em degraus','Suspensão','Manchas em ondas ao redor do pneu costumam vir de amortecedor cansado ou roda sem balanceamento.',[0,0,0,1]]};
+let modo='sulco',irr='dentro',mexeu=false;
+const prof=()=>8-parseFloat(gasto.value);
+const estado=d=>d<=1.6?'trocar':d<4?'olho':'bem';
+function atualiza(){
+ const d=prof(),st=estado(d);
+ mm.textContent=fmt(d);etq.dataset.st=st;etq.textContent=EST[st][0];
+ if(exp.textContent!==EST[st][1])exp.textContent=EST[st][1];
+ gasto.style.setProperty('--f',(gasto.value/7*100)+'%');
+ gasto.setAttribute('aria-valuetext',`${fmt(d)} milímetros de sulco, ${EST[st][0].toLowerCase()}`);
+ const I=IRR[irr];$('#causa-t').textContent='Causa provável: '+I[1].toLowerCase();$('#causa-p').textContent=I[2];
+ cv.setAttribute('aria-label',modo==='sulco'?`Pneu em 3D com ${fmt(d)} milímetros de sulco, ${EST[st][0].toLowerCase()}`:`Pneu em 3D com desgaste ${I[0].toLowerCase()}`);
+ if(P3)P3.set(modo==='sulco'?d:Math.max(d,6.8),modo==='sulco'?[0,0,0,0]:I[3]);
+ mensagem();
+}
+gasto.addEventListener('input',()=>{mexeu=true;atualiza()});
+gasto.addEventListener('change',()=>track('desgaste',{mm:fmt(prof())}));
+function setModo(m){modo=m;bS.setAttribute('aria-pressed',m==='sulco');bI.setAttribute('aria-pressed',m!=='sulco');mS.hidden=m!=='sulco';mI.hidden=m==='sulco';if(m!=='sulco')mexeu=true;atualiza();track('modo',{modo:m})}
+bS.addEventListener('click',()=>setModo('sulco'));bI.addEventListener('click',()=>setModo('irregular'));
+$$('input[name=irr]').forEach(r=>r.addEventListener('change',()=>{irr=r.value;mexeu=true;atualiza();track('irregular',{tipo:irr})}));
+$$('#sintomas-op input').forEach(c=>c.addEventListener('change',()=>{mensagem();track('sintoma',{sintoma:c.value,marcado:c.checked})}));
+$('#modelo').addEventListener('input',mensagem);
+const junta=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+function mensagem(){
+ const s=$$('#sintomas-op input:checked').map(c=>c.value),mod=$('#modelo').value.trim().replace(/\s+/g,' ');
+ let t='Oi, Calibra! Quero agendar um diagnóstico com o carro no elevador.';
+ if(mod)t+=` Carro: ${mod}.`;
+ if(s.length)t+=` O que ele anda fazendo: ${junta(s)}.`;
+ if(mexeu)t+=modo==='sulco'?` No simulador, meu pneu ficou com ${fmt(prof())} mm de sulco.`:` No simulador, o meu pneu parece gasto ${IRR[irr][0].toLowerCase()}.`;
+ $('#previa').textContent=t;
+ $('#wa-sim').href=WA+encodeURIComponent(`${BASE} No meu site, o pedido do cliente chegaria assim: “${t}”`);
+}
+$('#wa-sim').addEventListener('click',()=>track('enviar',{sintomas:$$('#sintomas-op input:checked').length,modo}));
+atualiza();
+
+/* arrastar o pneu */
+let giroArr=0,giroRol=0,arr=null;
+const aplicaGiro=()=>P3&&P3.giro(giroRol+giroArr);
+cena.addEventListener('pointerdown',e=>{arr={x:e.clientX,g:giroArr,id:e.pointerId};cena.setPointerCapture(e.pointerId)});
+cena.addEventListener('pointermove',e=>{if(!arr)return;giroArr=arr.g-(e.clientX-arr.x)*.012;aplicaGiro()});
+const solta=()=>{if(arr){arr=null;track('girar')}};cena.addEventListener('pointerup',solta);cena.addEventListener('pointercancel',solta);
+
+/* rolagem */
+const topo=$('#topo'),zebras=$$('.zebra'),avisos=$('#avisos'),cards=$$('#pilha .card'),rota=$('#rota'),passos=$$('#passos .passo'),fixo=$('#wa-fixo'),hero=$('.quadro'),fim=$('#agendar'),pedido=$('#monte-o-pedido');
+let ultimo=scrollY,tic=false;const ctaVis=new Set();
+if('IntersectionObserver' in window){const iz=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?ctaVis.add(e.target):ctaVis.delete(e.target));pede()});$$('main a[href*="wa.me"],.rodape,.palco,.duvidas').forEach(a=>iz.observe(a))}
+const progresso=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height),0,1)};
+const naTela=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
+function quadro(){tic=false;const y=scrollY;
+ if(y!==ultimo){topo.classList.toggle('some',y>ultimo&&y>240&&!aberto);ultimo=y}
+ if(!reduz){
+  zebras.forEach(z=>{if(naTela(z))z.firstElementChild.style.setProperty('--x',(-progresso(z)*600)+'px')});
+  if(naTela(avisos)){const r=avisos.getBoundingClientRect();avisos.style.setProperty('--p',clamp((innerHeight-r.top)/(innerHeight*.75),0,1).toFixed(3))}
+  for(let i=0;i<cards.length-1;i++){const a=cards[i].getBoundingClientRect(),b=cards[i+1].getBoundingClientRect();const p=clamp(1-(b.top-a.top)/a.height,0,1);cards[i].style.setProperty('--s',(1-p*.06).toFixed(4))}
+  giroRol=y*.0024;aplicaGiro();
+ }
+ if(naTela(rota)){const r=rota.getBoundingClientRect(),pista=$('.pista',rota);const vert=innerWidth<=600;
+  const curso=vert?pista.clientHeight-120:pista.clientWidth-170;rota.style.setProperty('--curso',curso+'px');
+  const p=clamp((innerHeight*.86-r.top)/(innerHeight*.56),0,1);rota.style.setProperty('--p',reduz?1:p.toFixed(3));
+  passos.forEach((s,i)=>s.classList.toggle('on',p>=i/4+.02&&p<(i+1)/4+.02||(i===3&&p>=.77)))}
+ fixo.classList.toggle('fora',ctaVis.size>0||aberto||y<200);
+}
+const pede=()=>{if(!tic){tic=true;requestAnimationFrame(quadro)}};
+addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede,{passive:true});quadro();
+})();
+</script>
+<script>window.NEX_METRICS={site:'calibra-auto-center',gtm:'',ga4:'',metaPixel:'',links:[]};</script><script src="nex-metrics.js" data-nex-metrics defer></script>
+</body>
+</html>
